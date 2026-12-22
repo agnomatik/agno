@@ -1,0 +1,85 @@
+// Üniversite kuralları ve program listesi. Dersler data/<uni>/<program>.js dosyalarında, sadece seçilince yüklenir.
+window.AGNO_DATA = {
+  version: 2,
+  universities: [
+    {
+      id: "ytu",
+      name: "Yıldız Teknik Üniversitesi",
+      note: "Dersler, yerel krediler ve ağırlıklar YTÜ Bologna Bilgi Sistemi'nden (22.12.2026). AGNO yerel krediyle hesaplanır. YTÜ'de harf notu çanla verildiği için harf sınırları tahminidir, her derste değiştirebilirsin.",
+      // Lisans yönetmeliği md. 27: harf katsayıları (DC koşullu geçer; DD, FD, FF kalır)
+      scale: [["AA",4],["BA",3.5],["BB",3],["CB",2.5],["CC",2],["DC",1.5],["DD",1],["FD",0.5],["FF",0]],
+      lastPass: 5,          // scale içinde geçer sayılan son harf (DC)
+      // Başlangıç alt sınırları (AA..FD): YTÜ Harita Müh. 2025-26 ölçme yönergesindeki "OBS sistemine girilecek not aralıkları"
+      defaultCuts: [80,72,64,56,48,40,25,10],
+      avgMin: 40,           // yönetmelik md. 26/1-e: ham ortalama en az 40
+      finalMin: 40,         // Sınav Yönergesi 4.2-k (Senato, 2025): final en az 40, yoksa dersten kalınır
+      // [vize sayısı, vizelerin toplam %'si, [[diğer, %]...], final %]  md. 26/1-b: dönem içi %60, final %40
+      defaultExams: [2,60,[],40],
+      programs: [
+        {"id": "550", "name": "Bilgisayar Mühendisliği (%30 İngilizce)", "fac": "Bilgisayar ve Bilişim Bilimleri Fakültesi"},
+        {"id": "222", "name": "Matematik Mühendisliği (%100 İngilizce)", "fac": "Bilgisayar ve Bilişim Bilimleri Fakültesi"},
+        {"id": "37", "name": "Matematik Mühendisliği (%30 İngilizce)", "fac": "Bilgisayar ve Bilişim Bilimleri Fakültesi"},
+        {"id": "557", "name": "Yapay Zeka ve Veri Mühendisliği (%100 İngilizce)", "fac": "Bilgisayar ve Bilişim Bilimleri Fakültesi"},
+        {"id": "504", "name": "Biyomedikal Mühendisliği (%100 İngilizce)", "fac": "Elektrik - Elektronik Fakültesi"},
+        {"id": "7", "name": "Elektrik Mühendisliği (%30 İngilizce)", "fac": "Elektrik - Elektronik Fakültesi"},
+        {"id": "6", "name": "Elektronik & Haberleşme Mühendisliği (%30 İngilizce)", "fac": "Elektrik - Elektronik Fakültesi"},
+        {"id": "403", "name": "Kontrol ve Otomasyon Mühendisliği (%100 İngilizce)", "fac": "Elektrik - Elektronik Fakültesi"},
+        {"id": "29", "name": "Kontrol ve Otomasyon Mühendisliği (%30 İngilizce)", "fac": "Elektrik - Elektronik Fakültesi"},
+        {"id": "31", "name": "Bilgisayar ve Öğretim Teknolojileri Eğitimi (%30 İngilizce)", "fac": "Eğitim Fakültesi"},
+        {"id": "106", "name": "Fen Bilgisi Eğitimi", "fac": "Eğitim Fakültesi"},
+        {"id": "107", "name": "İlköğretim Matematik Eğitimi", "fac": "Eğitim Fakültesi"},
+        {"id": "96", "name": "İngilizce Öğretmenliği (%30 İngilizce)", "fac": "Eğitim Fakültesi"},
+        {"id": "108", "name": "Okulöncesi Eğitimi", "fac": "Eğitim Fakültesi"},
+        {"id": "183", "name": "Rehberlik ve Psikolojik Danışmanlık", "fac": "Eğitim Fakültesi"},
+        {"id": "110", "name": "Sosyal Bilgiler Eğitimi", "fac": "Eğitim Fakültesi"},
+        {"id": "109", "name": "Sınıf Öğretmenliği", "fac": "Eğitim Fakültesi"},
+        {"id": "35", "name": "Türkçe Eğitimi", "fac": "Eğitim Fakültesi"},
+        {"id": "25", "name": "Fizik (%30 İngilizce)", "fac": "Fen-Edebiyat Fakültesi"},
+        {"id": "201", "name": "Fransızca Mütercim Tercümanlık (2018 versiyon)", "fac": "Fen-Edebiyat Fakültesi"},
+        {"id": "9", "name": "İstatistik (%30 İngilizce)", "fac": "Fen-Edebiyat Fakültesi"},
+        {"id": "396", "name": "Kimya (%100 İngilizce)", "fac": "Fen-Edebiyat Fakültesi"},
+        {"id": "10", "name": "Kimya (%30 İngilizce)", "fac": "Fen-Edebiyat Fakültesi"},
+        {"id": "26", "name": "Matematik", "fac": "Fen-Edebiyat Fakültesi"},
+        {"id": "191", "name": "Moleküler Biyoloji ve Genetik", "fac": "Fen-Edebiyat Fakültesi"},
+        {"id": "27", "name": "Türk Dili ve Edebiyatı", "fac": "Fen-Edebiyat Fakültesi"},
+        {"id": "48", "name": "Gemi İnşaatı ve Gemi Makineleri Mühendisliği (%30 İngilizce)", "fac": "Gemi İnşaatı ve Denizcilik Fakültesi"},
+        {"id": "141", "name": "Gemi Makineleri İşletme Mühendisliği (%30 İngilizce)", "fac": "Gemi İnşaatı ve Denizcilik Fakültesi"},
+        {"id": "54", "name": "İktisat", "fac": "İktisadi ve İdari Bilimler Fakültesi"},
+        {"id": "535", "name": "İktisat (%100 İngilizce)", "fac": "İktisadi ve İdari Bilimler Fakültesi"},
+        {"id": "539", "name": "İşletme (%100 İngilizce)", "fac": "İktisadi ve İdari Bilimler Fakültesi"},
+        {"id": "55", "name": "İşletme (%30 İngilizce)", "fac": "İktisadi ve İdari Bilimler Fakültesi"},
+        {"id": "56", "name": "Siyaset Bilimi ve Uluslararası İlişkiler (%30 İngilizce)", "fac": "İktisadi ve İdari Bilimler Fakültesi"},
+        {"id": "43", "name": "Çevre Mühendisliği (%30 İngilizce)", "fac": "İnşaat Fakültesi"},
+        {"id": "44", "name": "Harita Mühendisliği (%30 İngilizce)", "fac": "İnşaat Fakültesi"},
+        {"id": "397", "name": "İnşaat Mühendisliği (%100 İngilizce)", "fac": "İnşaat Fakültesi"},
+        {"id": "40", "name": "İnşaat Mühendisliği (%30 İngilizce)", "fac": "İnşaat Fakültesi"},
+        {"id": "163", "name": "Biyomühendislik (%100 İngilizce)", "fac": "Kimya-Metalurji Fakültesi"},
+        {"id": "147", "name": "Biyomühendislik (%30 İngilizce)", "fac": "Kimya-Metalurji Fakültesi"},
+        {"id": "195", "name": "Gıda Mühendisliği (%30 İngilizce)", "fac": "Kimya-Metalurji Fakültesi"},
+        {"id": "398", "name": "Kimya Mühendisliği (%100 İngilizce)", "fac": "Kimya-Metalurji Fakültesi"},
+        {"id": "36", "name": "Kimya Mühendisliği (%30 İngilizce)", "fac": "Kimya-Metalurji Fakültesi"},
+        {"id": "401", "name": "Metalürji ve Malzeme Mühendisliği (%100 İngilizce)", "fac": "Kimya-Metalurji Fakültesi"},
+        {"id": "38", "name": "Metalürji ve Malzeme Mühendisliği (%30 İngilizce)", "fac": "Kimya-Metalurji Fakültesi"},
+        {"id": "405", "name": "Endüstri Mühendisliği (%100 İngilizce)", "fac": "Makine Fakültesi"},
+        {"id": "45", "name": "Endüstri Mühendisliği (%30 İngilizce)", "fac": "Makine Fakültesi"},
+        {"id": "391", "name": "Makine Mühendisliği (%30 İngilizce)", "fac": "Makine Fakültesi"},
+        {"id": "404", "name": "Mekatronik Mühendisliği (%100 İngilizce)", "fac": "Makine Fakültesi"},
+        {"id": "46", "name": "Mekatronik Mühendisliği (%30 İngilizce)", "fac": "Makine Fakültesi"},
+        {"id": "487", "name": "Kültür Varlıklarını Koruma ve Onarım", "fac": "Mimarlık Fakültesi"},
+        {"id": "429", "name": "Mimarlık (%100 İngilizce)", "fac": "Mimarlık Fakültesi"},
+        {"id": "50", "name": "Mimarlık (%30 İngilizce)", "fac": "Mimarlık Fakültesi"},
+        {"id": "51", "name": "Şehir ve Bölge Planlama (%30 İngilizce)", "fac": "Mimarlık Fakültesi"},
+        {"id": "259", "name": "Bileşik Sanatlar", "fac": "Sanat ve Tasarım Fakültesi"},
+        {"id": "207", "name": "Dans", "fac": "Sanat ve Tasarım Fakültesi"},
+        {"id": "516", "name": "Endüstri Ürünleri Tasarımı", "fac": "Sanat ve Tasarım Fakültesi"},
+        {"id": "281", "name": "Fotoğraf ve Video", "fac": "Sanat ve Tasarım Fakültesi"},
+        {"id": "513", "name": "Grafik Tasarımı", "fac": "Sanat ve Tasarım Fakültesi"},
+        {"id": "52", "name": "İletişim ve Tasarımı", "fac": "Sanat ve Tasarım Fakültesi"},
+        {"id": "208", "name": "Müzik Toplulukları", "fac": "Sanat ve Tasarım Fakültesi"},
+        {"id": "263", "name": "Sanat ve Kültür Yönetimi", "fac": "Sanat ve Tasarım Fakültesi"},
+        {"id": "206", "name": "Ses Sanatları Tasarımı", "fac": "Sanat ve Tasarım Fakültesi"},
+        {"id": "511", "name": "Havacılık Elektroniği (%100 İngilizce)", "fac": "Uygulamalı Bilimler Fakültesi"}
+      ]
+    }
+  ]
+};
